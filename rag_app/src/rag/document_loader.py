@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 from typing import List, Tuple
 from PyPDF2 import PdfReader
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from .config import CHUNK_SIZE, CHUNK_OVERLAP, DOCUMENTS_DIR, SUPPORTED_EXTENSIONS
 
 

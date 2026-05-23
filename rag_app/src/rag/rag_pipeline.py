@@ -1,7 +1,6 @@
 """RAG pipeline orchestration."""
 from typing import List, Tuple
-from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
-from langchain.llms.ollama import Ollama
+from langchain_ollama import OllamaLLM
 from langchain.prompts import PromptTemplate
 from .config import OLLAMA_MODEL, OLLAMA_BASE_URL, TOP_K_RESULTS
 from .document_loader import DocumentLoader
@@ -14,10 +13,9 @@ class RAGPipeline:
     def __init__(self):
         self.vector_store = VectorStore()
         self.document_loader = DocumentLoader()
-        self.llm = Ollama(
+        self.llm = OllamaLLM(
             base_url=OLLAMA_BASE_URL,
             model=OLLAMA_MODEL,
-            callbacks=[StreamingStdOutCallbackHandler()]
         )
         self.prompt_template = PromptTemplate(
             input_variables=["context", "question"],

@@ -1,8 +1,8 @@
 """Vector store management using FAISS."""
 import os
 from typing import List, Tuple
-from langchain.vectorstores import FAISS
-from langchain.embeddings import HuggingFaceEmbeddings
+from langchain_community.vectorstores import FAISS
+from langchain_huggingface import HuggingFaceEmbeddings
 from .config import VECTOR_STORE_PATH, EMBEDDINGS_MODEL
 
 
