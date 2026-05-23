@@ -78,7 +78,7 @@ with st.sidebar:
     # Configuration
     st.subheader("🔧 Configuration")
     st.info("""
-    **Ollama Model:** mistral
+    **LLM:** Google Gemini Pro
     **Embeddings:** all-MiniLM-L6-v2
     **Top Results:** 3
     **Chunk Size:** 1000

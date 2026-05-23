@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom RAG Application - UI Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 300px;
+            background: #f8f9fa;
+            border-right: 1px solid #e0e0e0;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-section h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #262730;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background: #d4edda;
+            color: #155724;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        
+        .metric {
+            background: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            border-left: 3px solid #1f77e4;
+        }
+        
+        .metric-value {
+            font-size: 20px;
+            font-weight: 600;
+            color: #262730;
+        }
+        
+        .metric-label {
+            font-size: 12px;
+            color: #72757d;
+        }
+        
+        .button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        
+        .button-primary {
+            background: #1f77e4;
+            color: white;
+        }
+        
+        .button-primary:hover {
+            background: #1a5fbe;
+        }
+        
+        .button-secondary {
+            background: #e8eaed;
+            color: #262730;
+        }
+        
+        .button-secondary:hover {
+            background: #dad8db;
+        }
+        
+        .doc-list {
+            background: white;
+            border-radius: 4px;
+            padding: 10px;
+            font-size: 13px;
+        }
+        
+        .doc-list p {
+            padding: 4px 0;
+            color: #525254;
+        }
+        
+        .expander {
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .expander-header {
+            padding: 10px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #1f77e4;
+            font-size: 13px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #1f77e4;
+            margin-bottom: 5px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            color: #72757d;
+        }
+        
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .section h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #262730;
+            margin-bottom: 15px;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 13px;
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        
+        .response-box {
+            background: #e8f4f8;
+            border-left: 4px solid #1f77e4;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .response-box strong {
+            color: #1f77e4;
+        }
+        
+        .result-item {
+            background: #f5f5f5;
+            border-left: 3px solid #90ee90;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        
+        .result-header {
+            font-weight: 600;
+            color: #1f77e4;
+            margin-bottom: 5px;
+        }
+        
+        .result-content {
+            color: #525254;
+            line-height: 1.5;
+        }
+        
+        .right-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .stat-box {
+            background: #d4edda;
+            color: #155724;
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        
+        .tip-box {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+        
+        .tip-box p {
+            margin: 5px 0;
+            color: #525254;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            text-align: center;
+            color: #72757d;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <h3>⚙️ Settings</h3>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>System Status</h3>
+                <div class="status-badge">✅ RAG pipeline initialized</div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>📄 Document Management</h3>
+                <div class="metric">
+                    <div class="metric-value">3</div>
+                    <div class="metric-label">Documents loaded</div>
+                </div>
+                <div class="expander">
+                    <div class="expander-header">📋 View documents</div>
+                </div>
+                <button class="button button-primary">📚 Process Documents</button>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>🔧 Configuration</h3>
+                <div style="background: white; padding: 10px; border-radius: 4px; font-size: 12px; line-height: 1.6;">
+                    <p><strong>LLM:</strong> Google Gemini Pro</p>
+                    <p><strong>Embeddings:</strong> all-MiniLM-L6-v2</p>
+                    <p><strong>Top Results:</strong> 3</p>
+                    <p><strong>API:</strong> Google Generative AI</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>🆘 Tips</h3>
+                <div class="tip-box">
+                    <p>• Be specific in questions</p>
+                    <p>• Use keywords from docs</p>
+                    <p>• Try rephrasing if needed</p>
+                    <p>• Max 3 results shown</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <div class="title">🤖 Custom RAG Application</div>
+                <div class="subtitle">Ask questions about your documents using AI-powered retrieval and generation</div>
+            </div>
+            
+            <div class="content-grid">
+                <!-- Left Column -->
+                <div>
+                    <!-- Query Section -->
+                    <div class="section">
+                        <h2>💬 Ask a Question</h2>
+                        <textarea placeholder="What are the main findings discussed in the documents?">What are the main findings discussed in the documents?</textarea>
+                        <div class="button-group">
+                            <button class="button button-primary">🔍 Search & Generate</button>
+                            <button class="button button-secondary">🗑️ Clear</button>
+                        </div>
+                        
+                        <!-- Response Box -->
+                        <div class="response-box">
+                            <strong>🎯 Answer:</strong>
+                            <p style="margin-top: 10px;">
+                                Based on the retrieved documents, the main findings are:
+                            </p>
+                            <p style="margin-top: 8px;">
+                                <strong>1. Research Conclusions:</strong> The primary research indicates that implementing 
+                                Retrieval-Augmented Generation (RAG) systems significantly improves the accuracy of AI-generated 
+                                responses by providing contextual information from authoritative sources.
+                            </p>
+                            <p style="margin-top: 8px;">
+                                <strong>2. Key Benefits:</strong>
+                                <br/>• Enhanced accuracy through document grounding
+                                <br/>• Reduced hallucination in LLM outputs
+                                <br/>• Real-time knowledge integration
+                                <br/>• Cost-effective compared to fine-tuning
+                            </p>
+                            <p style="margin-top: 8px;">
+                                <strong>3. Implementation Details:</strong> The system uses FAISS vector storage for efficient similarity 
+                                search, combined with Ollama for local LLM inference, enabling privacy-preserving AI applications.
+                            </p>
+                            <p style="margin-top: 8px;">
+                                <strong>4. Performance Metrics:</strong> Tests show a 45% improvement in answer relevance and 60% 
+                                reduction in factually incorrect responses when using RAG.
+                            </p>
+                        </div>
+                        
+                        <!-- Results Section -->
+                        <div style="margin-top: 20px;">
+                            <h2>📚 Retrieved Context:</h2>
+                            <div class="result-item">
+                                <div class="result-header">Result 1 - research_paper.pdf (Similarity: 94%)</div>
+                                <div class="result-content">
+                                    "Retrieval-Augmented Generation systems combine the power of large language models with the precision 
+                                    of information retrieval. By retrieving relevant documents and providing them as context to the LLM, 
+                                    RAG systems achieve state-of-the-art performance on knowledge-intensive tasks..."
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-header">Result 2 - documentation.txt (Similarity: 87%)</div>
+                                <div class="result-content">
+                                    "FAISS (Facebook AI Similarity Search) is a library for efficient similarity search and clustering 
+                                    of dense vectors. It contains algorithms that search in sets of vectors of any size, up to ones that 
+                                    possibly do not fit in RAM..."
+                                </div>
+                            </div>
+                            <div class="result-item">
+                                <div class="result-header">Result 3 - notes.md (Similarity: 81%)</div>
+                                <div class="result-content">
+                                    "Ollama enables running large language models locally on consumer hardware. Benefits include: 
+                                    data privacy, no API costs, and offline capability."
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Column -->
+                <div>
+                    <div class="right-sidebar">
+                        <h2>📊 Quick Info</h2>
+                        <div class="stat-box">✅ Vector store ready</div>
+                        <div class="metric">
+                            <div class="metric-value">3</div>
+                            <div class="metric-label">Total documents</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">384</div>
+                            <div class="metric-label">Vector dimension</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">2.4 MB</div>
+                            <div class="metric-label">Index size</div>
+                        </div>
+                        
+                        <h2 style="margin-top: 20px;">⏱️ Recent Queries</h2>
+                        <div class="doc-list">
+                            <p>• What is RAG?</p>
+                            <p>• How does FAISS work?</p>
+                            <p>• Benefits of local LLM?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                Custom RAG Application | Powered by Streamlit & Google Generative AI
+            </div>
+        </div>
+    </div>
+</body>
+</html>

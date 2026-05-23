@@ -110,7 +110,7 @@ with st.sidebar:
     
     # Configuration
     st.subheader("🔧 Configuration")
-    st.write("Ollama Model: `mistral`")
+    st.write("LLM: `Google Gemini Pro`")
     st.write("Embeddings: `all-MiniLM-L6-v2`")
     st.write("Top Results: `3`")
 

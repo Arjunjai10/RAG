@@ -1,8 +1,8 @@
 """RAG pipeline orchestration."""
 from typing import List, Tuple
-from langchain_ollama import OllamaLLM
+import google.generativeai as genai
 from langchain.prompts import PromptTemplate
-from .config import OLLAMA_MODEL, OLLAMA_BASE_URL, TOP_K_RESULTS
+from .config import GOOGLE_API_KEY, GOOGLE_MODEL, TOP_K_RESULTS
 from .document_loader import DocumentLoader
 from .vector_store import VectorStore
 
@@ -13,10 +13,8 @@ class RAGPipeline:
     def __init__(self):
         self.vector_store = VectorStore()
         self.document_loader = DocumentLoader()
-        self.llm = OllamaLLM(
-            base_url=OLLAMA_BASE_URL,
-            model=OLLAMA_MODEL,
-        )
+        genai.configure(api_key=GOOGLE_API_KEY)
+        self.model = genai.GenerativeModel(GOOGLE_MODEL)
         self.prompt_template = PromptTemplate(
             input_variables=["context", "question"],
             template="""Use the following context to answer the question. If you don't know the answer, say so.
@@ -47,10 +45,10 @@ Answer:"""
         return context, results
     
     def generate_response(self, query: str, context: str) -> str:
-        """Generate response using LLM."""
+        """Generate response using Google's Generative AI."""
         prompt = self.prompt_template.format(context=context, question=query)
-        response = self.llm(prompt)
-        return response
+        response = self.model.generate_content(prompt)
+        return response.text
     
     def query(self, question: str, k: int = TOP_K_RESULTS) -> Tuple[str, List]:
         """Full RAG query pipeline."""

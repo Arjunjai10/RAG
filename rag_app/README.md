@@ -1,20 +1,20 @@
 # Custom RAG Application with Streamlit
 
-A modern Retrieval-Augmented Generation (RAG) application built with Streamlit, LangChain, and Ollama.
+A modern Retrieval-Augmented Generation (RAG) application built with Streamlit, LangChain, and Google's Generative AI.
 
 ## 🎯 Features
 
 - **Document Processing**: Supports PDF, TXT, and Markdown files
 - **Vector Storage**: FAISS for efficient similarity search
-- **Local LLM**: Ollama integration for offline AI
+- **Google Gemini AI**: Using Google's powerful Generative AI API
 - **Web Interface**: Beautiful Streamlit UI for easy interaction
 - **Context Retrieval**: Retrieves relevant documents before generating answers
-- **Streaming Responses**: Real-time response generation
+- **Cloud-based**: Uses Google's API for reliable, scalable AI
 
 ## 📋 Prerequisites
 
 - Python 3.8+
-- Ollama (https://ollama.ai)
+- Google API Key (from https://ai.google.dev)
 - pip or conda
 
 ## 🚀 Quick Start
@@ -36,16 +36,13 @@ Or manually:
 pip install -r requirements.txt
 ```
 
-### 2. Setup Ollama
+### 2. Configure Google API Key
 
-1. Install Ollama from https://ollama.ai
-2. Run Ollama server:
-   ```bash
-   ollama serve
+1. Get your Google API key from https://ai.google.dev
+2. Edit the `.env` file and add your key:
    ```
-3. In another terminal, pull a model:
-   ```bash
-   ollama pull mistral
+   GOOGLE_API_KEY=your_api_key_here
+   GOOGLE_MODEL=gemini-pro
    ```
 
 ### 3. Prepare Your Documents
@@ -93,8 +90,8 @@ rag_app/
 Edit `.env` file to customize:
 
 ```env
-OLLAMA_MODEL=mistral              # LLM model
-OLLAMA_BASE_URL=http://localhost:11434  # Ollama server
+GOOGLE_API_KEY=your_api_key_here    # Google API key from ai.google.dev
+GOOGLE_MODEL=gemini-pro              # Google model (gemini-pro or gemini-pro-vision)
 EMBEDDINGS_MODEL=sentence-transformers/all-MiniLM-L6-v2
 CHUNK_SIZE=1000
 CHUNK_OVERLAP=200
@@ -116,9 +113,10 @@ TOP_K_RESULTS=3
 
 ## 🛠️ Troubleshooting
 
-### Ollama Connection Error
-- Ensure Ollama is running: `ollama serve`
-- Check OLLAMA_BASE_URL in `.env`
+### Google API Connection Error
+- Ensure you have a valid Google API key from https://ai.google.dev
+- Check that GOOGLE_API_KEY is correctly set in `.env`
+- Verify your API key has access to Generative AI
 
 ### No Documents Found
 - Place documents in `data/documents/`
@@ -128,7 +126,7 @@ TOP_K_RESULTS=3
 ### Slow Response
 - Try with fewer TOP_K_RESULTS
 - Reduce CHUNK_SIZE
-- Use a smaller Ollama model
+- Check internet connection (Google API requires connection)
 
 ## 📚 Supported Document Formats
 
@@ -153,7 +151,7 @@ Then access:
 
 - **streamlit** - Web framework
 - **langchain** - LLM orchestration
-- **ollama** - Local LLM integration
+- **google-generativeai** - Google's Generative AI API
 - **faiss-cpu** - Vector similarity search
 - **sentence-transformers** - Embeddings
 - **PyPDF2** - PDF parsing

@@ -6,6 +6,6 @@ echo
 echo "Setup complete!"
 echo
 echo "Next steps:"
-echo "1. Install Ollama from https://ollama.ai"
-echo "2. Run: ollama serve"
-echo "3. In another terminal, run: streamlit run app.py"
+echo "1. Get Google API key from https://ai.google.dev"
+echo "2. Add your API key to .env file (GOOGLE_API_KEY=your_key)"
+echo "3. Run: streamlit run app.py"
